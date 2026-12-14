@@ -30,40 +30,341 @@ a{color:var(--wine)}
 </head>
 <body><main><section class="panel" id="app"></section></main>
 <script>
-const app=document.getElementById('app');
-let state={day:'',time:'',plan:'',cafe:'',walk:'',custom:''};
-function hearts(){const h=document.createElement('div');h.className='heart';h.textContent=['♡','♥','➶','❥'][Math.floor(Math.random()*4)];h.style.setProperty('--x',Math.random()*100+'vw');h.style.setProperty('--s',(14+Math.random()*20)+'px');h.style.setProperty('--d',(5+Math.random()*5)+'s');document.body.appendChild(h);setTimeout(()=>h.remove(),10000)}
-setInterval(hearts,850);
-function show(content){app.innerHTML=`<div class="view">${content}</div>`;window.scrollTo({top:0,behavior:'smooth'})}
-function cover(){show(`<div class="small">A LITTLE LETTER, JUST FOR YOU</div><div class="envelope"><span>♡</span></div><h1>For Muxlisa</h1><p>Senga kichkina, ammo samimiy taklifim bor…</p><p class="small">Tanlagan uchrashuv rejang Foziljonga Telegram orqali yuboriladi.</p><button class="btn primary" onclick="letter()">Open 💌</button>`)}
-function letter(){show(`<div style="font-size:45px">♡ ❥ ♡</div><h1>Muxlisa,</h1><p>Sen bilan chiroyli bir xotira yaratishni istardim.<br>Birga vaqt o‘tkazsak qanday bo‘lardi?</p><h2>Muxlisa, uchrashamizmi?</h2><div class="buttons"><button class="btn primary" onclick="accepted()">Ha, albatta 💗</button><button class="btn secondary" onclick="nope(0)">Yo‘q</button></div><p class="small">Har qanday javobing hurmat qilinadi ♡</p>`)}
-function nope(n){const prompts=['Aniqmi?','Balki bir o‘ylab ko‘rarsan?','Taklifimni muloyimlik bilan yana bir bor aytsam bo‘ladimi?'];if(n<2){show(`<div style="font-size:40px">♡</div><h2>${prompts[n]}</h2><p>Hechqisi yo‘q — qaroringni hurmat qilaman.</p><div class="buttons"><button class="btn primary" onclick="accepted()">Ha 💗</button><button class="btn secondary" onclick="letter()">Yo‘q, rahmat</button></div>`)}else show(`<h2>Rahmat, javobing uchun 💌</h2><p>Qaroringni hurmat qilaman. Kunlaring chiroyli o‘tsin!</p><button class="btn white" onclick="cover()">Bosh sahifa</button>`)}
-function accepted(){show(`<div style="font-size:44px">💗</div><h1>Rozilik qabul qilindi!</h1><h2>Ajoyib, uchrashamiz!</h2><p>Endi bizning ilk uchrashuvimizni rejalashtiramiz.</p><button class="btn primary" onclick="schedule()">Rejani tanlaymiz</button>`)}
-function schedule(){show(`<h2>Kun va vaqtni tanlang 📅</h2><p>Qaysi variant senga qulay?</p><div class="options"><button class="option" onclick="pickTime('Shanba, 15:00')">Shanba — 15:00</button><button class="option" onclick="pickTime('Yakshanba, 16:00')">Yakshanba — 16:00</button><button class="option" onclick="pickTime('Juma, 17:00')">Juma — 17:00</button></div><p>Yoki o‘zingga qulay vaqtni tanla:</p><div><input id="date" type="date"><input id="time" type="time"></div><div class="buttons"><button class="btn secondary" onclick="customTime()">O‘zimga qulay vaqt</button><button class="btn primary" onclick="nextPlan()">Keyingi rejani tanlash →</button></div><p class="small" id="timeNote"></p>`)}
-function pickTime(t){state.day=t.split(', ')[0];state.time=t.split(', ')[1];document.querySelectorAll('.option').forEach(b=>{b.classList.toggle('selected',b.textContent.replace(' — ',', ')===t)});document.getElementById('timeNote').textContent='Tanlangan: '+t}
-function customTime(){const d=document.getElementById('date').value,t=document.getElementById('time').value;if(!d||!t){document.getElementById('timeNote').textContent='Iltimos, sana va vaqtni tanla.';return}state.day=d;state.time=t;document.getElementById('timeNote').textContent='Tanlangan: '+d+' · '+t}
-function nextPlan(){if(!state.day||!state.time){document.getElementById('timeNote').textContent='Avval sana va vaqtni tanlang.';return}show(`<h2>Rejani tanlang 🌷</h2><div class="options"><button class="option" onclick="cafe()">☕ Cafega borish</button><button class="option" onclick="walk()">🌳 Uzoq vaqt sayr</button><button class="option" onclick="customPlan()">♡ O‘zim tanlayman</button></div>`)}
-function cafe(){show(`<h2>Qaysi cafega boramiz? ☕</h2><div class="options">${['STAKAN','LAVASH CENTER','MARVA','DIYDOR'].map(x=>`<button class="option" onclick="state.plan='Cafe';state.cafe='${x}';confirmPage()">${x}</button>`).join('')}</div><button class="btn white" onclick="nextPlan()">← Ortga</button>`)}
-function walk(){show(`<h2>Qayerda sayr qilamiz? 🌿</h2><div class="options"><button class="option" onclick="state.plan='Sayr';state.walk='Maktabdan keyin';confirmPage()">Maktabdan keyin</button><button class="option" onclick="state.plan='Sayr';state.walk='Istirohat bog‘ida';confirmPage()">Istirohat bog‘ida</button></div><button class="btn white" onclick="nextPlan()">← Ortga</button>`)}
-function customPlan(){show(`<h2>O‘zing tanlagan reja ♡</h2><input id="custom" placeholder="Rejangni yoz…"><div class="buttons"><button class="btn primary" onclick="state.plan='O‘zim tanlayman';state.custom=document.getElementById('custom').value.trim();if(state.custom)confirmPage();else alert('Rejangni yozib qo‘y 😊')">Davom etish</button></div>`)}
-function confirmPage(){show(`<h2>Uchrashuvni tasdiqlash 💌</h2><p>Tanlovlaring tayyormi?</p><div class="summary"><b>Kun:</b> ${state.day}<br><b>Vaqt:</b> ${state.time}<br><b>Reja:</b> ${state.plan}<br><b>Joy:</b> ${state.cafe||state.walk||state.custom}</div><div class="buttons"><button class="btn primary" onclick="confirmAndSend()">Uchrashuvni tasdiqlash ♡</button><button class="btn white" onclick="nextPlan()">Tahrirlash</button></div>`)}
-async function confirmAndSend(){
-  try {
-    const response = await fetch('/api/confirm', {
-      method: 'POST',
-      headers: {'Content-Type':'application/json'},
-      body: JSON.stringify({
-        answer: 'Ha 💗', day: state.day, time: state.time,
-        plan: state.plan, place: state.cafe || state.walk || state.custom
-      })
-    });
-    if (!response.ok) throw new Error('Server javobi muvaffaqiyatsiz');
-    finalPage();
-  } catch (err) {
-    alert('Xabar yuborilmadi. Website server orqali ochilganini va bot sozlamalarini tekshir.');
+const app = document.getElementById('app');
+
+let state = {
+  day: '',
+  time: '',
+  plan: '',
+  cafe: '',
+  walk: '',
+  custom: ''
+};
+
+function hearts() {
+  const h = document.createElement('div');
+  h.className = 'heart';
+  h.textContent = ['♡', '♥', '➶', '❥'][Math.floor(Math.random() * 4)];
+  h.style.setProperty('--x', Math.random() * 100 + 'vw');
+  h.style.setProperty('--s', (14 + Math.random() * 20) + 'px');
+  h.style.setProperty('--d', (5 + Math.random() * 5) + 's');
+  document.body.appendChild(h);
+  setTimeout(() => h.remove(), 10000);
+}
+
+setInterval(hearts, 850);
+
+function show(content) {
+  app.innerHTML = `<div class="view">${content}</div>`;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function cover() {
+  show(`
+    <div class="small">A LITTLE LETTER, JUST FOR YOU</div>
+    <div class="envelope"><span>♡</span></div>
+    <h1>For Muxlisa</h1>
+    <p>Senga kichkina, ammo samimiy taklifim bor…</p>
+    <p class="small">Tanlagan uchrashuv rejang Foziljonga Telegram orqali yuboriladi.</p>
+    <button class="btn primary" onclick="letter()">Open 💌</button>
+  `);
+}
+
+function letter() {
+  show(`
+    <div style="font-size:45px">♡ ❥ ♡</div>
+    <h1>Muxlisa,</h1>
+    <p>Sen bilan chiroyli bir xotira yaratishni istardim.<br>
+    Birga vaqt o‘tkazsak qanday bo‘lardi?</p>
+    <h2>Muxlisa, uchrashamizmi?</h2>
+    <div class="buttons">
+      <button class="btn primary" onclick="accepted()">Ha, albatta 💗</button>
+      <button class="btn secondary" onclick="nope(0)">Yo‘q</button>
+    </div>
+    <p class="small">Har qanday javobing hurmat qilinadi ♡</p>
+  `);
+}
+
+function nope(n) {
+  const prompts = [
+    'Aniqmi?',
+    'Balki bir o‘ylab ko‘rarsan?',
+    'Taklifimni muloyimlik bilan yana bir bor aytsam bo‘ladimi?'
+  ];
+
+  if (n < 2) {
+    show(`
+      <div style="font-size:40px">♡</div>
+      <h2>${prompts[n]}</h2>
+      <p>Hechqisi yo‘q — qaroringni hurmat qilaman.</p>
+      <div class="buttons">
+        <button class="btn primary" onclick="accepted()">Ha 💗</button>
+        <button class="btn secondary" onclick="letter()">Yo‘q, rahmat</button>
+      </div>
+    `);
+  } else {
+    show(`
+      <h2>Rahmat, javobing uchun 💌</h2>
+      <p>Qaroringni hurmat qilaman. Kunlaring chiroyli o‘tsin!</p>
+      <button class="btn white" onclick="cover()">Bosh sahifa</button>
+    `);
   }
 }
-function finalPage(){show(`<div style="font-size:42px">💗🌹💗</div><h1>Rejamiz tayyor!</h1><h2>Aziza Muxlisa,</h2><p>Endi hammasi aniq — uchrashuvimiz belgilandi. Bu rejani asrab qo‘yaman, o‘sha kunni intiqlik bilan kutaman.</p><div class="summary"><b>Uchrashuv ma’lumotlari</b><br>📅 ${state.day}<br>🕒 ${state.time}<br>♡ ${state.plan}<br>📍 ${state.cafe||state.walk||state.custom}</div><p>Bu uchrashuv ajoyib xotiraga aylanishiga ishonaman ♡</p><h2>Dear Foziljon</h2><div class="buttons"><button class="btn secondary" onclick="confirmPage()">Tahrirlash</button><button class="btn primary" onclick="share()">Ulashish ↗</button></div><p class="small" id="shareNote">Tanlovlar ushbu sahifada saqlanadi; ulashish orqali matnni yuborishing mumkin.</p>`)}
-function share(){const txt=`For Muxlisa 💌\\nUchrashuv: ${state.day}, ${state.time}\\nReja: ${state.plan}\\nJoy: ${state.cafe||state.walk||state.custom}\\nDear Foziljon ♡`;if(navigator.share)navigator.share({title:'Uchrashuv rejamiz',text:txt}).catch(()=>{});else if(navigator.clipboard){navigator.clipboard.writeText(txt).then(()=>document.getElementById('shareNote').textContent='Reja nusxalandi — uni yuborishing mumkin.')}else document.getElementById('shareNote').textContent=txt}
+
+function accepted() {
+  show(`
+    <div style="font-size:44px">💗</div>
+    <h1>Rozilik qabul qilindi!</h1>
+    <h2>Ajoyib, uchrashamiz!</h2>
+    <p>Endi bizning ilk uchrashuvimizni rejalashtiramiz.</p>
+    <button class="btn primary" onclick="schedule()">Rejani tanlaymiz</button>
+  `);
+}
+
+function schedule() {
+  show(`
+    <h2>Kun va vaqtni tanlang 📅</h2>
+    <p>Qaysi variant senga qulay?</p>
+
+    <div class="options">
+      <button class="option" onclick="pickTime('Shanba, 15:00')">Shanba — 15:00</button>
+      <button class="option" onclick="pickTime('Yakshanba, 16:00')">Yakshanba — 16:00</button>
+      <button class="option" onclick="pickTime('Juma, 17:00')">Juma — 17:00</button>
+    </div>
+
+    <p>Yoki o‘zingga qulay vaqtni tanla:</p>
+
+    <div>
+      <input id="date" type="date">
+      <input id="time" type="time">
+    </div>
+
+    <div class="buttons">
+      <button class="btn secondary" onclick="customTime()">O‘zimga qulay vaqt</button>
+      <button class="btn primary" onclick="nextPlan()">Keyingi rejani tanlash →</button>
+    </div>
+
+    <p class="small" id="timeNote"></p>
+  `);
+}
+
+function pickTime(t) {
+  state.day = t.split(', ')[0];
+  state.time = t.split(', ')[1];
+
+  document.querySelectorAll('.option').forEach(b => {
+    b.classList.toggle(
+      'selected',
+      b.textContent.replace(' — ', ', ') === t
+    );
+  });
+
+  document.getElementById('timeNote').textContent = 'Tanlangan: ' + t;
+}
+
+function customTime() {
+  const d = document.getElementById('date').value;
+  const t = document.getElementById('time').value;
+
+  if (!d || !t) {
+    document.getElementById('timeNote').textContent =
+      'Iltimos, sana va vaqtni tanla.';
+    return;
+  }
+
+  state.day = d;
+  state.time = t;
+
+  document.getElementById('timeNote').textContent =
+    'Tanlangan: ' + d + ' · ' + t;
+}
+
+function nextPlan() {
+  if (!state.day || !state.time) {
+    document.getElementById('timeNote').textContent =
+      'Avval sana va vaqtni tanlang.';
+    return;
+  }
+
+  show(`
+    <h2>Rejani tanlang 🌷</h2>
+    <div class="options">
+      <button class="option" onclick="cafe()">☕ Cafega borish</button>
+      <button class="option" onclick="walk()">🌳 Uzoq vaqt sayr</button>
+      <button class="option" onclick="customPlan()">♡ O‘zim tanlayman</button>
+    </div>
+  `);
+}
+
+function cafe() {
+  show(`
+    <h2>Qaysi cafega boramiz? ☕</h2>
+    <div class="options">
+      ${['STAKAN', 'LAVASH CENTER', 'MARVA', 'DIYDOR']
+        .map(x => `
+          <button class="option"
+            onclick="state.plan='Cafe';state.cafe='${x}';confirmPage()">
+            ${x}
+          </button>
+        `).join('')}
+    </div>
+    <button class="btn white" onclick="nextPlan()">← Ortga</button>
+  `);
+}
+
+function walk() {
+  show(`
+    <h2>Qayerda sayr qilamiz? 🌿</h2>
+    <div class="options">
+      <button class="option"
+        onclick="state.plan='Sayr';state.walk='Maktabdan keyin';confirmPage()">
+        Maktabdan keyin
+      </button>
+
+      <button class="option"
+        onclick="state.plan='Sayr';state.walk='Istirohat bog‘ida';confirmPage()">
+        Istirohat bog‘ida
+      </button>
+    </div>
+
+    <button class="btn white" onclick="nextPlan()">← Ortga</button>
+  `);
+}
+
+function customPlan() {
+  show(`
+    <h2>O‘zing tanlagan reja ♡</h2>
+    <input id="custom" placeholder="Rejangni yoz…">
+
+    <div class="buttons">
+      <button class="btn primary"
+        onclick="
+          state.plan='O‘zim tanlayman';
+          state.custom=document.getElementById('custom').value.trim();
+          if(state.custom)confirmPage();
+          else alert('Rejangni yozib qo‘y 😊')
+        ">
+        Davom etish
+      </button>
+    </div>
+  `);
+}
+
+function confirmPage() {
+  show(`
+    <h2>Uchrashuvni tasdiqlash 💌</h2>
+    <p>Tanlovlaring tayyormi?</p>
+
+    <div class="summary">
+      <b>Kun:</b> ${state.day}<br>
+      <b>Vaqt:</b> ${state.time}<br>
+      <b>Reja:</b> ${state.plan}<br>
+      <b>Joy:</b> ${state.cafe || state.walk || state.custom}
+    </div>
+
+    <div class="buttons">
+      <button class="btn primary" onclick="confirmAndSend()">
+        Uchrashuvni tasdiqlash ♡
+      </button>
+
+      <button class="btn white" onclick="nextPlan()">
+        Tahrirlash
+      </button>
+    </div>
+  `);
+}
+
+/* GOOGLE APPS SCRIPT + TELEGRAM */
+
+async function confirmAndSend() {
+
+  const scriptURL =
+    "https://script.google.com/macros/s/AKfycbw5buCTnY1HiTqngRn-KyJmrxSVtu-3wNbrwCFfrjEnL90nz4z06Sgwq2K8LSX9eREM/exec";
+
+  const data = {
+    day: state.day,
+    time: state.time,
+    plan: state.plan,
+    place: state.cafe || state.walk || state.custom
+  };
+
+  try {
+
+    await fetch(scriptURL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: {
+        "Content-Type": "text/plain"
+      },
+      body: JSON.stringify(data)
+    });
+
+    finalPage();
+
+  } catch (error) {
+
+    alert("Xatolik yuz berdi. Internetni tekshir.");
+
+  }
+}
+
+function finalPage() {
+  show(`
+    <div style="font-size:42px">💗🌹💗</div>
+
+    <h1>Rejamiz tayyor!</h1>
+
+    <h2>Aziza Muxlisa,</h2>
+
+    <p>
+      Endi hammasi aniq — uchrashuvimiz belgilandi.
+      Bu rejani asrab qo‘yaman, o‘sha kunni intiqlik bilan kutaman.
+    </p>
+
+    <div class="summary">
+      <b>Uchrashuv ma’lumotlari</b><br>
+      📅 ${state.day}<br>
+      🕒 ${state.time}<br>
+      ♡ ${state.plan}<br>
+      📍 ${state.cafe || state.walk || state.custom}
+    </div>
+
+    <p>Bu uchrashuv ajoyib xotiraga aylanishiga ishonaman ♡</p>
+
+    <h2>Dear Foziljon</h2>
+
+    <div class="buttons">
+      <button class="btn secondary" onclick="confirmPage()">Tahrirlash</button>
+      <button class="btn primary" onclick="share()">Ulashish ↗</button>
+    </div>
+
+    <p class="small" id="shareNote">
+      Tanlovlar ushbu sahifada saqlanadi; ulashish orqali matnni yuborishing mumkin.
+    </p>
+  `);
+}
+
+function share() {
+  const txt = `For Muxlisa 💌
+Uchrashuv: ${state.day}, ${state.time}
+Reja: ${state.plan}
+Joy: ${state.cafe || state.walk || state.custom}
+Dear Foziljon ♡`;
+
+  if (navigator.share) {
+    navigator.share({
+      title: 'Uchrashuv rejamiz',
+      text: txt
+    }).catch(() => {});
+  } else if (navigator.clipboard) {
+    navigator.clipboard.writeText(txt).then(() => {
+      document.getElementById('shareNote').textContent =
+        'Reja nusxalandi — uni yuborishing mumkin.';
+    });
+  } else {
+    document.getElementById('shareNote').textContent = txt;
+  }
+}
+
 cover();
 </script></body></html>
