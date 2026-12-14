@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>For Muxlisa 💌</title>
+<style>
+:root{--wine:#6f1837;--pink:#f4b8ce;--pale:#fff5f8;--white:#fff;--rose:#c93e70}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at top,#fff 0,#fff0f5 45%,#f2c4d5 100%);color:var(--wine);font-family:Georgia,'Times New Roman',serif;overflow-x:hidden}
+main{width:min(92%,650px);margin:0 auto;padding:28px 0 45px;text-align:center;min-height:100vh;display:flex;align-items:center;justify-content:center}
+.panel{width:100%;background:#ffffffdf;border:1px solid #e9b5c8;border-radius:26px;padding:clamp(22px,5vw,42px);box-shadow:0 18px 50px #6f18371c;position:relative;overflow:hidden}
+h1,h2{margin:12px 0;color:var(--wine)}h1{font-size:clamp(27px,6vw,42px)}h2{font-size:clamp(22px,4.5vw,31px)}p{font-size:18px;line-height:1.65}
+.small{font-size:14px;color:#99536d}.hidden{display:none!important}
+.btn{border:0;border-radius:999px;padding:13px 23px;font-size:16px;cursor:pointer;transition:.22s;box-shadow:0 5px 14px #6f18371a;font-family:inherit}
+.primary{background:var(--wine);color:white}.secondary{background:var(--pink);color:var(--wine)}.white{background:white;border:1px solid #e8b3c7;color:var(--wine)}.btn:hover{transform:translateY(-2px)}
+.buttons{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:22px 0}
+.envelope{width:180px;height:130px;margin:25px auto;position:relative;background:#e9a6bf;border-radius:8px;display:grid;place-items:center;animation:float 3s ease-in-out infinite;box-shadow:0 12px 25px #6f18372a}
+.envelope:before{content:"";position:absolute;inset:0;background:#f5c9d9;clip-path:polygon(0 0,100% 0,50% 58%);border-radius:8px}
+.envelope span{position:relative;font-size:26px;color:var(--wine);margin-top:35px}
+@keyframes float{50%{transform:translateY(-8px)}}@keyframes pop{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:scale(1)}}@keyframes drift{to{transform:translateY(-110vh) rotate(20deg);opacity:0}}
+.view{animation:pop .45s ease}
+.heart{position:fixed;bottom:-25px;left:var(--x);font-size:var(--s);opacity:.6;pointer-events:none;animation:drift var(--d) linear forwards;z-index:0}
+main,.panel{z-index:1}
+.options{display:grid;gap:10px;margin:18px auto;max-width:460px}
+.option{padding:14px;border:1px solid #e9b5c8;background:#fff8fb;border-radius:15px;cursor:pointer;font-size:16px;color:var(--wine)}
+.option.selected{background:var(--wine);color:white;border-color:var(--wine)}
+input,select{font:16px Georgia;padding:12px;border:1px solid #df9fb8;border-radius:12px;background:white;color:var(--wine);width:min(100%,260px);margin:6px}
+.summary{text-align:left;background:#fff5f8;border:1px solid #efc3d3;border-radius:16px;padding:16px;line-height:1.8}
+a{color:var(--wine)}
+</style>
+</head>
+<body><main><section class="panel" id="app"></section></main>
+<script>
+const app=document.getElementById('app');
+let state={day:'',time:'',plan:'',cafe:'',walk:'',custom:''};
+function hearts(){const h=document.createElement('div');h.className='heart';h.textContent=['♡','♥','➶','❥'][Math.floor(Math.random()*4)];h.style.setProperty('--x',Math.random()*100+'vw');h.style.setProperty('--s',(14+Math.random()*20)+'px');h.style.setProperty('--d',(5+Math.random()*5)+'s');document.body.appendChild(h);setTimeout(()=>h.remove(),10000)}
+setInterval(hearts,850);
+function show(content){app.innerHTML=`<div class="view">${content}</div>`;window.scrollTo({top:0,behavior:'smooth'})}
+function cover(){show(`<div class="small">A LITTLE LETTER, JUST FOR YOU</div><div class="envelope"><span>♡</span></div><h1>For Muxlisa</h1><p>Senga kichkina, ammo samimiy taklifim bor…</p><p class="small">Tanlagan uchrashuv rejang Foziljonga Telegram orqali yuboriladi.</p><button class="btn primary" onclick="letter()">Open 💌</button>`)}
+function letter(){show(`<div style="font-size:45px">♡ ❥ ♡</div><h1>Muxlisa,</h1><p>Sen bilan chiroyli bir xotira yaratishni istardim.<br>Birga vaqt o‘tkazsak qanday bo‘lardi?</p><h2>Muxlisa, uchrashamizmi?</h2><div class="buttons"><button class="btn primary" onclick="accepted()">Ha, albatta 💗</button><button class="btn secondary" onclick="nope(0)">Yo‘q</button></div><p class="small">Har qanday javobing hurmat qilinadi ♡</p>`)}
+function nope(n){const prompts=['Aniqmi?','Balki bir o‘ylab ko‘rarsan?','Taklifimni muloyimlik bilan yana bir bor aytsam bo‘ladimi?'];if(n<2){show(`<div style="font-size:40px">♡</div><h2>${prompts[n]}</h2><p>Hechqisi yo‘q — qaroringni hurmat qilaman.</p><div class="buttons"><button class="btn primary" onclick="accepted()">Ha 💗</button><button class="btn secondary" onclick="letter()">Yo‘q, rahmat</button></div>`)}else show(`<h2>Rahmat, javobing uchun 💌</h2><p>Qaroringni hurmat qilaman. Kunlaring chiroyli o‘tsin!</p><button class="btn white" onclick="cover()">Bosh sahifa</button>`)}
+function accepted(){show(`<div style="font-size:44px">💗</div><h1>Rozilik qabul qilindi!</h1><h2>Ajoyib, uchrashamiz!</h2><p>Endi bizning ilk uchrashuvimizni rejalashtiramiz.</p><button class="btn primary" onclick="schedule()">Rejani tanlaymiz</button>`)}
+function schedule(){show(`<h2>Kun va vaqtni tanlang 📅</h2><p>Qaysi variant senga qulay?</p><div class="options"><button class="option" onclick="pickTime('Shanba, 15:00')">Shanba — 15:00</button><button class="option" onclick="pickTime('Yakshanba, 16:00')">Yakshanba — 16:00</button><button class="option" onclick="pickTime('Juma, 17:00')">Juma — 17:00</button></div><p>Yoki o‘zingga qulay vaqtni tanla:</p><div><input id="date" type="date"><input id="time" type="time"></div><div class="buttons"><button class="btn secondary" onclick="customTime()">O‘zimga qulay vaqt</button><button class="btn primary" onclick="nextPlan()">Keyingi rejani tanlash →</button></div><p class="small" id="timeNote"></p>`)}
+function pickTime(t){state.day=t.split(', ')[0];state.time=t.split(', ')[1];document.querySelectorAll('.option').forEach(b=>{b.classList.toggle('selected',b.textContent.replace(' — ',', ')===t)});document.getElementById('timeNote').textContent='Tanlangan: '+t}
+function customTime(){const d=document.getElementById('date').value,t=document.getElementById('time').value;if(!d||!t){document.getElementById('timeNote').textContent='Iltimos, sana va vaqtni tanla.';return}state.day=d;state.time=t;document.getElementById('timeNote').textContent='Tanlangan: '+d+' · '+t}
+function nextPlan(){if(!state.day||!state.time){document.getElementById('timeNote').textContent='Avval sana va vaqtni tanlang.';return}show(`<h2>Rejani tanlang 🌷</h2><div class="options"><button class="option" onclick="cafe()">☕ Cafega borish</button><button class="option" onclick="walk()">🌳 Uzoq vaqt sayr</button><button class="option" onclick="customPlan()">♡ O‘zim tanlayman</button></div>`)}
+function cafe(){show(`<h2>Qaysi cafega boramiz? ☕</h2><div class="options">${['STAKAN','LAVASH CENTER','MARVA','DIYDOR'].map(x=>`<button class="option" onclick="state.plan='Cafe';state.cafe='${x}';confirmPage()">${x}</button>`).join('')}</div><button class="btn white" onclick="nextPlan()">← Ortga</button>`)}
+function walk(){show(`<h2>Qayerda sayr qilamiz? 🌿</h2><div class="options"><button class="option" onclick="state.plan='Sayr';state.walk='Maktabdan keyin';confirmPage()">Maktabdan keyin</button><button class="option" onclick="state.plan='Sayr';state.walk='Istirohat bog‘ida';confirmPage()">Istirohat bog‘ida</button></div><button class="btn white" onclick="nextPlan()">← Ortga</button>`)}
+function customPlan(){show(`<h2>O‘zing tanlagan reja ♡</h2><input id="custom" placeholder="Rejangni yoz…"><div class="buttons"><button class="btn primary" onclick="state.plan='O‘zim tanlayman';state.custom=document.getElementById('custom').value.trim();if(state.custom)confirmPage();else alert('Rejangni yozib qo‘y 😊')">Davom etish</button></div>`)}
+function confirmPage(){show(`<h2>Uchrashuvni tasdiqlash 💌</h2><p>Tanlovlaring tayyormi?</p><div class="summary"><b>Kun:</b> ${state.day}<br><b>Vaqt:</b> ${state.time}<br><b>Reja:</b> ${state.plan}<br><b>Joy:</b> ${state.cafe||state.walk||state.custom}</div><div class="buttons"><button class="btn primary" onclick="confirmAndSend()">Uchrashuvni tasdiqlash ♡</button><button class="btn white" onclick="nextPlan()">Tahrirlash</button></div>`)}
+async function confirmAndSend(){
+  try {
+    const response = await fetch('/api/confirm', {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({
+        answer: 'Ha 💗', day: state.day, time: state.time,
+        plan: state.plan, place: state.cafe || state.walk || state.custom
+      })
+    });
+    if (!response.ok) throw new Error('Server javobi muvaffaqiyatsiz');
+    finalPage();
+  } catch (err) {
+    alert('Xabar yuborilmadi. Website server orqali ochilganini va bot sozlamalarini tekshir.');
+  }
+}
+function finalPage(){show(`<div style="font-size:42px">💗🌹💗</div><h1>Rejamiz tayyor!</h1><h2>Aziza Muxlisa,</h2><p>Endi hammasi aniq — uchrashuvimiz belgilandi. Bu rejani asrab qo‘yaman, o‘sha kunni intiqlik bilan kutaman.</p><div class="summary"><b>Uchrashuv ma’lumotlari</b><br>📅 ${state.day}<br>🕒 ${state.time}<br>♡ ${state.plan}<br>📍 ${state.cafe||state.walk||state.custom}</div><p>Bu uchrashuv ajoyib xotiraga aylanishiga ishonaman ♡</p><h2>Dear Foziljon</h2><div class="buttons"><button class="btn secondary" onclick="confirmPage()">Tahrirlash</button><button class="btn primary" onclick="share()">Ulashish ↗</button></div><p class="small" id="shareNote">Tanlovlar ushbu sahifada saqlanadi; ulashish orqali matnni yuborishing mumkin.</p>`)}
+function share(){const txt=`For Muxlisa 💌\\nUchrashuv: ${state.day}, ${state.time}\\nReja: ${state.plan}\\nJoy: ${state.cafe||state.walk||state.custom}\\nDear Foziljon ♡`;if(navigator.share)navigator.share({title:'Uchrashuv rejamiz',text:txt}).catch(()=>{});else if(navigator.clipboard){navigator.clipboard.writeText(txt).then(()=>document.getElementById('shareNote').textContent='Reja nusxalandi — uni yuborishing mumkin.')}else document.getElementById('shareNote').textContent=txt}
+cover();
+</script></body></html>
